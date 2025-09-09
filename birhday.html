@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Abubakar</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to right, #ffecd2, #fcb69f);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      font-family: "Comic Sans MS", cursive, sans-serif;
+    }
+
+    h1 {
+      display: none;
+      font-size: 3rem;
+      text-align: center;
+      color: #fff;
+      text-shadow: 2px 2px 8px #000;
+      animation: pop 1s ease-in-out;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    button {
+      padding: 15px 30px;
+      font-size: 18px;
+      background: #ff4081;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #e91e63;
+      transform: scale(1.1);
+    }
+
+    .balloon {
+      position: absolute;
+      bottom: -150px;
+      width: 60px;
+      height: 80px;
+      border-radius: 50%;
+      opacity: 0.7;
+      animation: float 6s linear infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-110vh); }
+    }
+
+    .string {
+      position: absolute;
+      width: 2px;
+      height: 50px;
+      background: black;
+      top: 80px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+  </style>
+</head>
+<body>
+  <button onclick="showBirthday()">Click Me</button>
+  <h1 id="message">🎉 Happy Birthday Abubakar 🎉</h1>
+
+  <script>
+    function showBirthday() {
+      document.getElementById("message").style.display = "block";
+
+      // Generate random balloons
+      for (let i = 0; i < 20; i++) {
+        let balloon = document.createElement("div");
+        balloon.classList.add("balloon");
+        
+        // Random position
+        balloon.style.left = Math.random() * 100 + "vw";
+        // Random color
+        balloon.style.backgroundColor = 
+          "hsl(" + Math.random() * 360 + ", 70%, 60%)";
+        // Random animation speed
+        balloon.style.animationDuration = (Math.random() * 3 + 4) + "s";
+
+        // Add string
+        let string = document.createElement("div");
+        string.classList.add("string");
+        balloon.appendChild(string);
+
+        document.body.appendChild(balloon);
+
+        // Remove after animation
+        setTimeout(() => { balloon.remove(); }, 7000);
+      }
+    }
+  </script>
+</body>
+</html>
